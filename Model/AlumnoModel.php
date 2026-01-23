@@ -2,11 +2,8 @@
 
 require_once __DIR__ ."/../config/Database.php";
 
-
-
 class AlumnoModel
-{ // Modelo de Alumnos. 
-
+{ // Modelo de Alumnos.
     public static function listar()
     {
 
@@ -40,7 +37,7 @@ class AlumnoModel
             error_log("Error al crear el alumno". $e -> getMessage());
         }
     }
-
+    // Editar un alumno
     public static function editar($id, $nombre, $apellido){
         try{
             // Conexion de la base de datos
@@ -58,7 +55,7 @@ class AlumnoModel
             error_log("Error al editar el alumno: " . $e->getMessage());
         }
     }
-
+    // Borrar un alumno
     public static function borrar($id){
         try{
             $conexion = Conexion::conectar();
