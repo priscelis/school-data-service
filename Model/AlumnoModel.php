@@ -40,6 +40,42 @@ class AlumnoModel
             error_log("Error al crear el alumno". $e -> getMessage());
         }
     }
+
+    public static function editar($id, $nombre, $apellido){
+        try{
+            // Conexion de la base de datos
+            $conexion = Conexion::conectar();
+            $conexion-> begin_transaction();
+            $sql = "UPDATE alumno SET nombre = ?, apellido = ? WHERE id = ?";
+            $stmt = $conexion->prepare($sql);
+            $stmt->bind_param("ssi",  $nombre, $apellido,$id); // Tine que ser al orden en donde esta la sentencia sql
+            $stmt->execute();
+            $conexion->commit();
+            return true; 
+
+        }catch(Exception $e){
+            $conexion->rollback();
+            error_log("Error al editar el alumno: " . $e->getMessage());
+        }
+    }
+
+    public static function borrar($id){
+        try{
+            $conexion = Conexion::conectar();
+            $conexion-> begin_transaction();
+            $sql = "DELETE FROM alumno WHERE id = ?";
+            $stmt = $conexion->prepare($sql);
+            $stmt->bind_param("i", $id); 
+            $stmt->execute();
+            $conexion->commit();
+            return true; 
+
+        }catch(Exception $e){
+            $conexion->rollback();
+            error_log("Error al borrar el alumno: " .$e->getMessage());
+        }
+
+    }
 }
 
 ?>
