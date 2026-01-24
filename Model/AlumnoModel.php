@@ -35,6 +35,7 @@ class AlumnoModel
         }catch(Exception $e){
             $conexion->rollback(); // Deshacer todo
             error_log("Error al crear el alumno". $e -> getMessage());
+            return false;
         }
     }
     // Editar un alumno
@@ -53,6 +54,7 @@ class AlumnoModel
         }catch(Exception $e){
             $conexion->rollback();
             error_log("Error al editar el alumno: " . $e->getMessage());
+            return false;
         }
     }
     // Borrar un alumno
@@ -70,6 +72,7 @@ class AlumnoModel
         }catch(Exception $e){
             $conexion->rollback();
             error_log("Error al borrar el alumno: " .$e->getMessage());
+            return false; 
         }
 
     }
