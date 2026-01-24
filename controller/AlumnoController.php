@@ -11,11 +11,11 @@ class AlumnoController {
     }
 
     // Metodo crear
-    public function crear(){
+    public static function crear(){
 
         if($_SERVER['REQUEST_METHOD'] ==='POST'){
             $nombre = $_POST['nombre'] ?? '';
-            $apellido = $_POST['nombre'] ?? '';
+            $apellido = $_POST['apellido'] ?? '';
 
             if($nombre && $apellido){
                 var_dump($_POST);
@@ -27,38 +27,46 @@ class AlumnoController {
             require_once __DIR__."/../views/alumno/crear.php";
         } 
     }
-}
-
-
-
-
-
-
-//     public function index(){
-//         $alumno = AlumnoModel::obtenertodos();
-
-//         require_once"./views/alumno/index.php";
-//         }
-
-//     public static fucntion crear(){
-//         require_once"./views/alumno/crear.php";
-
-//         $curso = CursoModel::obtenerTodos(); 
-// # Metodo POST EN PHP
-//         if($_POST){
-//            $nombre = $_POST['nombre'];
-//            $apellido = $_POST['apellido'];
-//            $curso = $_POST['curso'];
-
-//             AlumnoModel::crear($nombre,$apellido,$curso);
-//             header("location: index.php"); # redirigir la pagina
-//             exit; 
-//         }
-
-    
     // Modificar el alumno
+    public static function editar(){
+        if($_SERVER['REQUEST_METHOD'] === 'PUT'){
+            
+            $input =file_get_contents('php://input');
+            parse_str($input, $datos);
+            
+            $id = $datos['id'] ?? null;
+            $nombre = $datos['nombre'] ?? '';
+            $apellido = $datos['apellido'] ?? '';
+
+            if($id && $nombre && $apellido){
+                AlumnoModel::editar($id, $nombre, $apellido);
+                echo "El alumno de ha editado correctamnte";
+            }else{
+                echo "Todos los campos son obligatorios";
+            }
+            // Lo que se hace aqui es cargar este metodo a la vista
+            require_once __DIR__ ."/../views/alumno/editar.php";
+        }
+    }
     // Borrar un Alumno
-    // Ver un alumno
+    public static function borrar(){
+    if($_SERVER['REQUEST_METHOD'] === 'DELETE'){
+        $input = file_get_contents('php://input');
+        parse_str($input, $datos);
+        $id = $datos['id'] ?? null;
+
+        if ($id){
+            AlumnoModel::borrar($id);
+            echo "El alumno se ha borrado correctamente"; 
+        }else{
+            echo "Hubo un error al borrarlo, intenta de nuevo";
+        }
+
+        require_once __DIR__."/../views/alumno/borrar.php";
+    }
+    
+    }
+}
 
 
 ?>
