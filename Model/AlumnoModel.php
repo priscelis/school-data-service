@@ -20,7 +20,7 @@ class AlumnoModel
         }
     }
 
-    public static function crear(){
+    public static function crear($nombre,$apellido){
         // Traer las extensione para mostrar los errores
         try{
             $conexion = Conexion::conectar();
