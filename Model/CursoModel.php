@@ -3,7 +3,7 @@
 require_once __DIR__ ."/../config/Database.php";
 
 class CursoModel
-{ // Modelo de Alumnos.
+{ // Modelo de Cursos.
     public static function listar()
     {
 
