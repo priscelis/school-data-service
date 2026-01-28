@@ -1,81 +1,91 @@
 <?php
-
 require_once __DIR__ ."/../config/Database.php";
 
-class CursoModel
-{ // Modelo de Cursos.
-    public static function listar()
-    {
-
+class CursoModel {
+    
+    // Listar todos los cursos
+    public static function listar() {
         try {
-            // Sentencias preparadas 
-            $conexion = Conexion::conectar();
-            $sql = "SELECT * FROM alumno";
+             $conexion = Conexion::conectar();
+            $sql = "SELECT * FROM curso ORDER BY id_curso DESC";
             $stmt = $conexion->prepare($sql);
             $stmt->execute();
-            return $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+            $resultado = $stmt->get_result()->fetch_all(MYSQLI_ASSOC); 
+            return $resultado;
         } catch (mysqli_sql_exception $e) {
-            error_log("Error en AlumnoModel listar" . $e->getMessage());
+           $e->getMessage();
+            error_log("Error en CursoModel listar: " . $e->getMessage());
             return [];
         }
     }
-
-    public static function crear(){
-        // Traer las extensione para mostrar los errores
-        try{
+   
+    // Obtener un curso por ID
+    public static function obtenerPorId($id_curso) {
+        try {
             $conexion = Conexion::conectar();
-            $conexion->begin_transaction(); // Importante
-            $sql = "INSERT INTO curso(codigo_curso,nombre_curso) VALUES (?,?)";
+            $sql = "SELECT * FROM curso WHERE id_curso = ?";
             $stmt = $conexion->prepare($sql);
-            $stmt->bind_param("is", $codigo_curso,
-            $nombre_curso);
-            $stmt->execute(); 
-            $conexion->commit(); // Importante
+            $stmt->bind_param("i", $id_curso);
+            $stmt->execute();
+            return $stmt->get_result()->fetch_assoc();
+        } catch (mysqli_sql_exception $e) {
+            error_log("Error en CursoModel obtenerPorId: " . $e->getMessage());
+            return null;
+        }
+    }
+
+    // Crear un curso
+    public static function crear($codigo_curso, $nombre_curso) { 
+        try {
+            $conexion = Conexion::conectar();
+            $conexion->begin_transaction();
+            $sql = "INSERT INTO curso(codigo_curso, nombre_curso) VALUES (?, ?)";
+            $stmt = $conexion->prepare($sql);
+            $stmt->bind_param("is", $codigo_curso, $nombre_curso);
+            $stmt->execute();
+            $conexion->commit();
             return true;
-
-        }catch(Exception $e){
-            $conexion->rollback(); // Deshacer todo
-            error_log("Error al crear el alumno". $e -> getMessage());
+        } catch (Exception $e) {
+            $conexion->rollback();
+            error_log("Error al crear el curso: " . $e->getMessage());
             return false;
         }
     }
-    // Editar un alumno
-    public static function editar($id, $codigo_curso, $nombre_curso){
-        try{
-            // Conexion de la base de datos
+
+    // Editar un curso
+    public static function editar($id_curso, $codigo_curso, $nombre_curso) {
+        try {
             $conexion = Conexion::conectar();
-            $conexion-> begin_transaction();
-            $sql = "UPDATE curso SET codigo_curso = ?, nombre_curso = ? WHERE id = ?";
+            $conexion->begin_transaction();
+            $sql = "UPDATE curso SET codigo_curso = ?, nombre_curso = ? WHERE id_curso = ?";
             $stmt = $conexion->prepare($sql);
-            $stmt->bind_param("ssi", $codigo_curso,$nombre_curso, $id); // Tine que ser al orden en donde esta la sentencia sql
+            $stmt->bind_param("isi", $codigo_curso, $nombre_curso, $id_curso);
             $stmt->execute();
             $conexion->commit();
-            return true; 
-
-        }catch(Exception $e){
+            return true;
+        } catch (Exception $e) {
             $conexion->rollback();
-            error_log("Error al editar el alumno: " . $e->getMessage());
+            error_log("Error al editar el curso: " . $e->getMessage());
             return false;
         }
     }
-    // Borrar un alumno
-    public static function borrar($id){
-        try{
+
+    // Borrar un curso
+    public static function borrar($id_curso) {
+        try {
             $conexion = Conexion::conectar();
-            $conexion-> begin_transaction();
-            $sql = "DELETE FROM curso WHERE id = ?";
+            $conexion->begin_transaction();
+            $sql = "DELETE FROM curso WHERE id_curso = ?";
             $stmt = $conexion->prepare($sql);
-            $stmt->bind_param("i", $id); 
+            $stmt->bind_param("i", $id_curso);
             $stmt->execute();
             $conexion->commit();
-            return true; 
-
-        }catch(Exception $e){
+            return true;
+        } catch (Exception $e) {
             $conexion->rollback();
-            error_log("Error al borrar el alumno: " .$e->getMessage());
-            return false; 
+            error_log("Error al borrar el curso: " . $e->getMessage());
+            return false;
         }
-
     }
 }
 
