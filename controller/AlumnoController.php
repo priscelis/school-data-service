@@ -33,7 +33,7 @@ class AlumnoController {
 
                 exit();
             } else {
-                $mensaje = "❌ Error al crear el alumno";
+                $mensaje = " Error al crear el alumno";
             }
         } else {
             $mensaje = " Todos los campos son obligatorios";
@@ -94,17 +94,26 @@ public static function editar(){
 }
     
     // Borrar alumno
-    public static function borrar(){
-        if($_SERVER['REQUEST_METHOD'] === 'POST'){
-            $id = $_POST['id'] ?? null;
+    // Borrar alumno
+public static function borrar(){
+    if($_SERVER['REQUEST_METHOD'] === 'POST'){
+        $id = $_POST['id'] ?? null;
 
-            if($id){
-                AlumnoModel::borrar($id);
-            }
+        if($id){
+            $resultado = AlumnoModel::borrar($id); 
             
-            header('Location: ?action=listar');
-            exit();
+            if($resultado){
+                // Redirigir con mensaje de éxito
+                header('Location: ?action=listar&msg=deleted');
+            } else {
+                // Redirigir con mensaje de error
+                header('Location: ?action=listar&msg=error');
+            }
+        } else {
+            header('Location: ?action=listar&msg=no_id');
         }
+        exit();
     }
+}
 }
 ?>

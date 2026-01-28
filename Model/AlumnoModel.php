@@ -82,24 +82,35 @@ public static function obtenerPorId($id){
     }
 }
     // Borrar un alumno
-    public static function borrar($id){
-        try{
-            $conexion = Conexion::conectar();
-            $conexion-> begin_transaction();
-            $sql = "DELETE FROM alumno WHERE id = ?";
-            $stmt = $conexion->prepare($sql);
-            $stmt->bind_param("i", $id); 
-            $stmt->execute();
-            $conexion->commit();
-            return true; 
+// Borrar un alumno
+public static function borrar($id){
+    try{
+        $conexion = Conexion::conectar();
+        $conexion->begin_transaction();
+        
+        // PASO 1: Borrar todas las asignaciones de cursos
+        $sql_cursos = "DELETE FROM alumno_curso WHERE id_alumno = ?";
+        $stmt_cursos = $conexion->prepare($sql_cursos);
+        $stmt_cursos->bind_param("i", $id);
+        $stmt_cursos->execute();
+        
+        // PASO 2: Borrar el alumno
+        $sql = "DELETE FROM alumno WHERE id = ?";
+        $stmt = $conexion->prepare($sql);
+        $stmt->bind_param("i", $id);
+        $stmt->execute();
+        
+        $conexion->commit();
+        return true;
 
-        }catch(Exception $e){
+    } catch(Exception $e){
+        if(isset($conexion)){
             $conexion->rollback();
-            error_log("Error al borrar el alumno: " .$e->getMessage());
-            return false; 
         }
-
+        error_log("Error al borrar el alumno: " . $e->getMessage());
+        return false;
     }
+}
 }
 
 ?>
