@@ -4,7 +4,7 @@ class Conexion {
     public static function conectar() {
         try {
             // mysqli (no mysql) - Constructor: host, usuario, contraseña, base_datos, puerto
-            $conexion = new mysqli("localhost", "root", "", "daw", 3307);
+            $conexion = new mysqli("localhost", "root", "", "dam", 3307);
             
             // Establecer charset
             $conexion->set_charset("utf8mb4");
