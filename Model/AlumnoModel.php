@@ -61,7 +61,7 @@ class AlumnoModel
         }catch(Exception $e){
             $conexion->rollback();
             error_log("Error al editar el alumno: " . $e->getMessage());
-            return false;
+            return [];
         }
     }
 

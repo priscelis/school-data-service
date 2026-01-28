@@ -30,8 +30,7 @@ class AlumnoController {
             
             
             if($resultado){
-            
-                echo "<script>setTimeout(() => window.location.href='?action=listar', 3000);</script>";
+
                 exit();
             } else {
                 $mensaje = "❌ Error al crear el alumno";

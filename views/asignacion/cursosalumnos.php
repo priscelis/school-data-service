@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cursos del Alumno</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="card shadow">
+            <div class="card-header bg-info text-white">
+                <h3>
+                    <i class="fas fa-user-graduate"></i> 
+                    Cursos de: 
+                    <?php if($alumno): ?>
+                        <strong><?= htmlspecialchars($alumno['nombre'] . ' ' . $alumno['apellido']) ?></strong>
+                    <?php endif; ?>
+                </h3>
+            </div>
+            <div class="card-body">
+                
+                <?php if (!$alumno): ?>
+                    <div class="alert alert-danger">
+                        <i class="fas fa-exclamation-triangle"></i> No se encontró el alumno
+                    </div>
+                <?php elseif (empty($cursos)): ?>
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i> Este alumno no está asignado a ningún curso todavía.
+                    </div>
+                <?php else: ?>
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover">
+                            <thead class="table-info">
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Código</th>
+                                    <th>Nombre del Curso</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php foreach ($cursos as $curso): ?>
+                                    <tr>
+                                        <td><?= htmlspecialchars($curso['id_curso']) ?></td>
+                                        <td><span class="badge bg-info"><?= htmlspecialchars($curso['codigo_curso']) ?></span></td>
+                                        <td><strong><?= htmlspecialchars($curso['nombre_curso']) ?></strong></td>
+                                        <td>
+                                            <a href="?action=borrarAsignacion&id_alumno=<?= $alumno['id_alumno'] ?>&id_curso=<?= $curso['id_curso'] ?>" 
+                                               class="btn btn-sm btn-danger"
+                                               onclick="return confirm('¿Desasignar este curso del alumno?')">
+                                                <i class="fas fa-user-times"></i> Desasignar
+                                            </a>
+                                        </td>
+                                    </tr>
+                                <?php endforeach; ?>
+                            </tbody>
+                        </table>
+                    </div>
+                <?php endif; ?>
+
+                <div class="mt-3">
+                    <a href="?action=listar" class="btn btn-primary">
+                        <i class="fas fa-users"></i> Ver Alumnos
+                    </a>
+                    <a href="?action=listarAsignaciones" class="btn btn-secondary">
+                        <i class="fas fa-list"></i> Ver Asignaciones
+                    </a>
+                    <a href="index.php" class="btn btn-outline-secondary">
+                        <i class="fas fa-home"></i> Inicio
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -48,7 +48,7 @@ class CursoModel {
         } catch (Exception $e) {
             $conexion->rollback();
             error_log("Error al crear el curso: " . $e->getMessage());
-            return false;
+            return [];
         }
     }
 
