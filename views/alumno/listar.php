@@ -153,7 +153,22 @@
                         <i class="fas fa-check-circle"></i>
                         Total de alumnos: <strong><?= count($alumnos) ?></strong>
                     </div>
-                    
+                    <div class="card-footer bg-white">
+                <div class="d-flex gap-2">
+                    <a href="?action=listar" class="btn btn-outline-primary">
+                        <i class="fas fa-users"></i> Ver Alumnos
+                    </a>
+                    <a href="?action=listarCursos" class="btn btn-outline-succe>
+                        <i class="fas fa-book"></i> Ver Cursos
+                    </a>
+                    <a href="index.php" class="btn btn-outline-secondary">
+                        <i class="fas fa-home"></i> Volver al Inicio
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
                 <?php else: ?>
                     
                     <div class="text-center py-5">
